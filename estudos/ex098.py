@@ -9,8 +9,8 @@ def contagem1(a,b,c):
             c = 1
         print(f'Contagem de {a} até {b-1} de {c} em {c}')
         for cont in range(a,b,c):
-            print(cont, end=' ')       
-            # sleep(0.5)
+            print(cont, end=' ', flush = True)       
+            sleep(0.5)
         print('FIM!')
 
     else:
@@ -20,8 +20,8 @@ def contagem1(a,b,c):
             c = 1
         print(f'Contagem de {a} até {b} de {c} em {c}')
         for cont in range(a,b-1,-c):
-            print(cont, end=' ')       
-            # sleep(0.5)
+            print(cont, end=' ', flush = True)   #para desligar o buffer de tela    
+            sleep(0.5)
         print('FIM!')
 
 

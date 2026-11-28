@@ -1,32 +1,34 @@
-def maior(lst):
+from time import sleep
+
+def maior(* núm):# em vez de *núm tbm funciona lst, porém os valores eu preciso declara ja como lista[] (linha25)
     print('Analisando valores...')
-    if len(lst) == 0:
-        print(f'foram informados {len(lst)} valores')
+    
+    if len(núm) == 0:
+        print(f'foram informados {len(núm)} valores')
         print(f'O maior valor foi 0')
     else:
-        maiorv = lst[0]
-        for c in lst:
-            print(c, end =' ')
+        maiorv = núm[0]
+        for c in núm:
+            print(c, end =' ', flush= True)
+            sleep(0.5)
             if maiorv < c:
                 maiorv = c
-        print(f'foram informados {len(lst)} valores')
+        sleep(1)
+        print(f'foram informados {len(núm)} valores')
+        sleep(1)
         print(f'O maior valor foi {maiorv}')
 
 def linha():
     print('--'*15)
 
 linha()
-valores = [2,9,4,5,7,1]
-maior(valores) 
+# Asim seria a declaração valores = [2,9,4,5,7,1]
+maior(2,9,4,5,7,1) 
 linha()
-valores = [4,7,0]
-maior(valores)   
+maior(4,7,0)   
 linha()
-valores = [1,2]
-maior(valores)  
+maior(1,2)  
 linha()
-valores = [6]
-maior(valores) 
+maior(6) 
 linha()
-valores = []
-maior(valores)  
+maior()  
