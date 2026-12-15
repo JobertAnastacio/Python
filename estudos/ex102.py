@@ -1,4 +1,4 @@
-def fatorial(n,show=False):
+def fatorial(n ,show=False):
     """
     -> Calcula o fatorial de um numero
     n: Numero para saber o fatorial
@@ -17,4 +17,4 @@ def fatorial(n,show=False):
         resultado *= cont
     return print(f'{resultado}')
 
-help(fatorial)
+fatorial(5,True)
