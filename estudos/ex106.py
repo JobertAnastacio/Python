@@ -1,23 +1,34 @@
 from time import sleep
+cores = ['\033[m',#Sem cor
+         '\033[43m',#Amarelo
+         '\033[44m',#roxo
+         '\033[47m',#cinza
+         ]
 
+
+def titulo(msg,cor=0):
+    tam = len(msg)+4
+    print(cores[cor])
+    print('~'*tam)
+    print(f'  {msg}  ')
+    print('~'*tam)
+    print(cores[0])
+
+
+    
 def manual(n=0):
     while True:
-        print('\033[43m')
-        print('~~'*15)
-        print('   Sistema de ajuda PyHELP    ')
-        print('~~'*15)
-        print('\033[m')
+        titulo('Sistema de ajuda PyHELP',1)
         j = input('Função de ajuda ou biblioteca > ')
-        sleep(1)
-        print('\033[44m~~'*(18+len(j)))
-        print(f'\033[44m   Acessando o Manual do comando "{j}"  ')
-        print('~~'*(18+len(j)))
-        print('\033[m')
-        print('\033[47m')
-        sleep(1)
-        help(j)
-        sleep(1)
-        if j == 'fim':
+        if j.upper() == 'fim':
             break
-            
+        else:
+            sleep(1)
+            titulo(f'Acessando o Manual do comando "{j}"',2)
+            sleep(1)
+            print(cores[3])
+            help(j)
+            print(cores[0])
+            sleep(1)
+                   
 manual()

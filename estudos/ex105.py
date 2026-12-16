@@ -13,12 +13,14 @@ def notas(*num,sit=False):
             menor = num[c]
         m += num[c]
 
-    media =  m/len(num)  
+    media =  m/len(num) 
+    #o toatal dava pra usar sum(num) 
     dados['total'] = len(num)
+    #Para o maior e menor respectivamnete dava pra usar max(num) min(num)
     dados['Maior'] = maior
     dados['Menor'] = menor
     dados['Média'] = media
-    if sit == True:
+    if sit:#mesmo que sit == True
         if media >= 7:
             dados['Situação'] = 'BOA'
         elif media >= 6:
@@ -26,6 +28,6 @@ def notas(*num,sit=False):
         else:
             dados['Situação'] = 'Ruim'
 
-    print(dados)
+    return print(dados)
 
 notas(3.5,2,6.5,2,7,4,sit=True)

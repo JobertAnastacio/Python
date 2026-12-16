@@ -1,7 +1,7 @@
 def ficha(n,g):
     if n == '':
         n = '<Desconhecido>'
-    if g == '':
+    if g == '' or g.isnumeric() == False:
         g = 0
     return print(f'O Jogador {n} marcou {g} gols no campeonato.')
 

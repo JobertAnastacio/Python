@@ -10,6 +10,5 @@ def leiaInt(n):
     return num
     
 
-
 numero = leiaInt('Digite um número: ')
 print(f'Você acabou de digitar o número {numero}')
