@@ -1,9 +1,9 @@
-from dados import valid
+from utilidades import dados,moeda
 
-#p = valid.leiaDinheiro('Digite o preço: R$ ')
+p = dados.leiaDinheiro('Digite o preço: R$ ')
+moeda.resumo(p,34,45)
 
-val = input('dd: ')
-val = val.replace(',','.')
 
-print(val)
-print(val.isnumeric())
+
+
+

@@ -24,7 +24,7 @@ def diminuir(n = 0,taxa = 0,fmt = False):
         return res
 
 def moeda(msg = 0, moeda = 'R$'):
-    return(f'{moeda} {msg:.2f}').replace('.',',')
+        return(f'{moeda} {msg:.2f}').replace('.',',')
 
 def resumo(valor,amt=5,redu=10):
     res = valor
