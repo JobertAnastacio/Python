@@ -25,3 +25,4 @@ def diminuir(n = 0,taxa = 0,fmt = False):
 
 def moeda(msg = 0, moeda = 'R$'):
     return(f'{moeda} {msg:.2f}').replace('.',',')
+
