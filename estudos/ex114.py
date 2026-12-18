@@ -16,6 +16,7 @@ def leiaFloat(n):
     while True:
         try:
             num = float(input(f'{n}'))
+            break
         except (ValueError,TypeError):
             print('\033[41m[ERRO] Digite um número Real válido\033[m')
         except KeyboardInterrupt:
