@@ -1,7 +1,12 @@
 from menu import painel,select
 from time import sleep
-
+from arquivo import *
 #poderia usar o leia int
+
+arq = 'cadastro.txt'
+
+if not arquivoExiste(arq):
+    criarArquivo(arq)
 
 def menu(lista): #o valor lista é para as opções
     painel(lista)
@@ -15,6 +20,12 @@ def menu(lista): #o valor lista é para as opções
                 select(f'Saindo do sistema... Até logo')
                 break
             for c in range(1,(len(lista)+1)):
+                if opcao == 1:
+                    select(f'Opção {opcao}')
+                    lerArquivo(arq)
+                    sleep(1)
+                    painel(lista)
+                    break
                 if c == opcao:
                     select(f'Opção {opcao}')
                     sleep(1)
