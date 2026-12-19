@@ -8,6 +8,19 @@ arq = 'cadastro.txt'
 if not arquivoExiste(arq):
     criarArquivo(arq)
 
+def leiaInt(n):
+    while True:
+        try: 
+            num = int(input(f'{n}'))
+        except (ValueError,TypeError):
+            print('\033[41m[ERRO] Digite um número inteiro Válido \033[m')
+            continue
+        except KeyboardInterrupt:
+            print('\n\033[41m[ERRO] O Usuário escolheu não informar um numero \033[m')
+            num = 0
+        else:
+            return num
+
 def menu(lista): #o valor lista é para as opções
     painel(lista)
     while True:
@@ -26,6 +39,15 @@ def menu(lista): #o valor lista é para as opções
                     sleep(1)
                     painel(lista)
                     break
+                if opcao == 2:
+                    select('NOVO CADASTRO')
+                    nome = str(input('Nome: ')).strip()
+                    idade = leiaInt('Idade: ')
+                    cadastrar(arq,nome,idade)
+                    sleep(1)
+                    painel(lista)
+                    break
+
                 if c == opcao:
                     select(f'Opção {opcao}')
                     sleep(1)
