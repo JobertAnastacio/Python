@@ -26,4 +26,4 @@ class ContaBancaria:
 conta1 = ContaBancaria(112,'José',4000)
 conta1.depositar(500)
 conta1.saque(5_000)
-inspect(conta1)
+#inspect(conta1)#tipo o help
