@@ -18,6 +18,7 @@ class Gafanhoto:
             return f'{self.nome} ainda é menor de idade'
         if self.idade >= 18:
             return f'{self.nome} é maior de idade'
+        
     def __str__(self):
         return f'{self.nome} é um aluno e tem {self.idade} anos de idade' 
     def __getstate__(self):
