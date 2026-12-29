@@ -1,0 +1,36 @@
+from time import sleep
+class Livro:
+    def __init__(self,nome,pag,pagat=1):
+        self.nome = nome
+        self.paginastotais = pag
+        self.pagatual = pagat
+        print(f'Você acabou de abrir o livro "{self.nome}" que tem {self.paginastotais} paginas no total. Você está na página {self.pagatual}')
+    
+    def avançar(self,fim):
+        
+        if self.pagatual < self.paginastotais: 
+            self.pagatual += 1 
+            c = 0
+            for self.pagatual  in range(self.pagatual,((self.pagatual+fim))):
+                if self.pagatual > self.paginastotais:
+                    break
+                print(f'Pág{self.pagatual} ▶ ',end = '',flush = True)
+                c += 1
+                sleep(0.1)
+            
+            print(f'Você Avançou {c} páginas e agora está na páginaa {self.pagatual}')
+            return self.pagatual
+
+        else:
+            self.pagatual = self.paginastotais
+            print(f'Você Avançou {c} páginas e agora está na páginaa {self.pagatual}')
+            print('Você chegou ao final do livro mano')
+            return self.pagatual 
+        
+        
+
+l1 = Livro('Como ser uma pessoa melhor',20)
+l1.avançar(5)
+l1.avançar(10)
+l1.avançar(10000)
+
