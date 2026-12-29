@@ -8,11 +8,11 @@ class Livro:
     
     def avançar(self,fim):
         
+        c = 0
         if self.pagatual < self.paginastotais: 
             self.pagatual += 1 
-            c = 0
             for self.pagatual  in range(self.pagatual,((self.pagatual+fim))):
-                if self.pagatual > self.paginastotais:
+                if self.pagatual >= self.paginastotais+1:
                     break
                 print(f'Pág{self.pagatual} ▶ ',end = '',flush = True)
                 c += 1
@@ -22,7 +22,7 @@ class Livro:
             return self.pagatual
 
         else:
-            self.pagatual = self.paginastotais
+            #self.pagatual = self.paginastotais
             print(f'Você Avançou {c} páginas e agora está na páginaa {self.pagatual}')
             print('Você chegou ao final do livro mano')
             return self.pagatual 
@@ -30,7 +30,7 @@ class Livro:
         
 
 l1 = Livro('Como ser uma pessoa melhor',20)
-l1.avançar(5)
+l1.avançar(10)
 l1.avançar(10)
 l1.avançar(10000)
 
