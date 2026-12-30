@@ -36,7 +36,7 @@ class Livro:
             return self.pagatual 
         
         
-l1 = Livro('Como ser uma pessoa melhor',20,25)
+l1 = Livro('Como ser uma pessoa melhor',20)
 l1.avançar(5)
 l1.avançar(10)
 l1.avançar(10000)
