@@ -16,6 +16,8 @@ class ControleRemoto:
                 if self.liga == False:
                     self.liga = True
                     self.canal[canal] = f'[on red] {canal+1} [/]'
+                    self.volume[volume] = '[on blue]  [/]'   
+                    axlvol = ''.join(self.volume)
                     axlcanal = ''.join(self.canal) 
                     tv = Panel(f'Canal =  {axlcanal}\nVolume = {axlvol}',title='TV', width=40)
                 else:
@@ -42,13 +44,27 @@ class ControleRemoto:
                     self.canal[canal] = f'[on red] {canal+1} [/]'
                 axlcanal = ''.join(self.canal) 
                 tv = Panel(f'Canal =  {axlcanal}\nVolume = {axlvol}',title='TV', width=40)
-            
+
+            elif param == '+':
+                volume += 1
+                if volume > 4:
+                    volume = 4
+                self.volume[volume] = '[on blue]  [/]'   
+                axlvol = ''.join(self.volume)
+                tv = Panel(f'Canal =  {axlcanal}\nVolume = {axlvol}',title='TV', width=40)
+
+            elif param == '-':
+                volume -= 1
+                self.volume[volume] = '[on white]  [/]' 
+                #self.volume[volume+1] = '[on white]  [/]'   
+                axlvol = ''.join(self.volume)
+                tv = Panel(f'Canal =  {axlcanal}\nVolume = {axlvol}',title='TV', width=40)
+
             if self.liga == False:
                 tv = Panel('    🚫[yellow] A TV está desligada [/]',title='TV', width=40)
 
             
-            self.volume[volume] = '[on blue]  [/]'   
-            axlvol = ''.join(self.volume)
+            
             
             print(tv)
             param = str(input(f'<CH{canal+1}>  - VOL{volume+1} +  '))
