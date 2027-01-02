@@ -31,3 +31,6 @@ class Churrasco:
 
 c1 = Churrasco('Resenha',15)
 c1.analisar()
+
+c2 = Churrasco('Festa do Fim Semana',80)
+c2.analisar()
